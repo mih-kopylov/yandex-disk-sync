@@ -26,6 +26,16 @@ func (s *Sync) Run(cli *CLI) error {
 		return err
 	}
 
+	formatter := sync.Formatter{}
+	for _, d := range diffs {
+		fmt.Println(formatter.Format(d))
+	}
+
+	if len(diffs) == 0 {
+		fmt.Println("No differences")
+		return nil
+	}
+
 	for _, d := range diffs {
 		switch d.Dir {
 		case sync.Upload:
@@ -66,9 +76,6 @@ func (s *Sync) Run(cli *CLI) error {
 		}
 	}
 
-	if len(diffs) == 0 {
-		fmt.Println("No differences.")
-	}
 	return nil
 }
 

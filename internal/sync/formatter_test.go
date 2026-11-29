@@ -16,11 +16,11 @@ func TestFormatBytes(t *testing.T) {
 		in   int64
 		want string
 	}{
-		{0, "0 Б"},
-		{512, "512 Б"},
-		{2048, "2.00 Кб"},
-		{5 * 1024 * 1024, "5.00 Мб"},
-		{3 * 1024 * 1024 * 1024, "3.00 Гб"},
+		{0, "0 B"},
+		{512, "512 B"},
+		{2048, "2.00 KB"},
+		{5 * 1024 * 1024, "5.00 MB"},
+		{3 * 1024 * 1024 * 1024, "3.00 GB"},
 	}
 	for _, c := range cases {
 		if got := formatBytes(c.in); got != c.want {
@@ -37,7 +37,7 @@ func TestFormatUpload(t *testing.T) {
 		Remote: FileMeta{Size: 1024, Mtime: time.Date(2026, 4, 17, 12, 0, 0, 0, time.UTC)},
 	}
 
-	want := "upload    local: 2.00 Кб    2026-04-18 13:00  ->  remote: 1.00 Кб    2026-04-17 12:00  a.jpg"
+	want := "upload    local: 2.00 KB    2026-04-18 13:00  ->  remote: 1.00 KB    2026-04-17 12:00  a.jpg"
 	if got := (Formatter{}).Format(d); got != want {
 		t.Errorf("Format() = %q, want %q", got, want)
 	}
@@ -51,7 +51,7 @@ func TestFormatDownload(t *testing.T) {
 		Remote: FileMeta{Size: 200, Mtime: time.Date(2026, 4, 18, 13, 0, 0, 0, time.UTC)},
 	}
 
-	want := "download  local: 100 Б      2026-04-17 12:00  <-  remote: 200 Б      2026-04-18 13:00  b.txt"
+	want := "download  local: 100 B      2026-04-17 12:00  <-  remote: 200 B      2026-04-18 13:00  b.txt"
 	if got := (Formatter{}).Format(d); got != want {
 		t.Errorf("Format() = %q, want %q", got, want)
 	}
@@ -65,7 +65,7 @@ func TestFormatOnlyLocal(t *testing.T) {
 		// Remote left zero
 	}
 
-	want := "upload    local: 512 Б      2026-04-18 13:00  ->  remote: 0 Б        -                 c.txt"
+	want := "upload    local: 512 B      2026-04-18 13:00  ->  remote: 0 B        -                 c.txt"
 	if got := (Formatter{}).Format(d); got != want {
 		t.Errorf("Format() = %q, want %q", got, want)
 	}
@@ -79,7 +79,7 @@ func TestFormatOnlyRemote(t *testing.T) {
 		// Local left zero
 	}
 
-	want := "download  local: 0 Б        -                 <-  remote: 300 Б      2026-04-18 13:00  d.txt"
+	want := "download  local: 0 B        -                 <-  remote: 300 B      2026-04-18 13:00  d.txt"
 	if got := (Formatter{}).Format(d); got != want {
 		t.Errorf("Format() = %q, want %q", got, want)
 	}
@@ -93,7 +93,7 @@ func TestFormatConflict(t *testing.T) {
 		Remote: FileMeta{Size: 200, Mtime: time.Date(2026, 4, 18, 13, 0, 0, 0, time.UTC)},
 	}
 
-	want := "conflict  local: 100 Б      2026-04-18 13:00  ?   remote: 200 Б      2026-04-18 13:00  e.bin"
+	want := "conflict  local: 100 B      2026-04-18 13:00  ?   remote: 200 B      2026-04-18 13:00  e.bin"
 	if got := (Formatter{}).Format(d); got != want {
 		t.Errorf("Format() = %q, want %q", got, want)
 	}

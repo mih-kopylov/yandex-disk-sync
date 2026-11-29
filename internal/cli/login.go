@@ -20,7 +20,7 @@ func (l *Login) Run(cli *CLI) error {
 		return err
 	}
 
-	fmt.Printf("Откройте ссылку и введите код:\n\n%s\n\nКод: %s\n\nОжидание подтверждения...\n",
+	fmt.Printf("Open the link and enter the code:\n\n%s\n\nCode: %s\n\nWaiting for confirmation...\n",
 		code.VerificationURL, code.UserCode)
 
 	tok, err := oc.PollDeviceCode(context.Background(), code)
@@ -35,6 +35,6 @@ func (l *Login) Run(cli *CLI) error {
 		return err
 	}
 
-	fmt.Println("Авторизация успешна, токены сохранены.")
+	fmt.Println("Authorization successful, tokens saved.")
 	return nil
 }

@@ -54,6 +54,19 @@ yandex-disk-sync login
 
 Утилита выведет ссылку и код подтверждения. После подтверждения в браузере токены будут сохранены в конфиг.
 
+Пример вывода:
+
+```
+Open the link and enter the code:
+
+https://oauth.yandex.ru/device
+
+Code: 4X2-8H7D
+
+Waiting for confirmation...
+Authorization successful, tokens saved.
+```
+
 ### Проверка различий
 
 ```bash
@@ -63,9 +76,9 @@ yandex-disk-sync status
 Пример вывода:
 
 ```
-download  local: 0 Б        -                 <-  remote: 3.41 Кб    2026-11-29 21:41  vacation_photo.jpg
-conflict  local: 1024 Б     2026-11-29 09:15  ?   remote: 1024 Б     2026-11-29 09:15  report.txt
-upload    local: 2.00 Кб    2026-11-30 08:00  ->  remote: 1.50 Кб    2026-11-28 19:00  notes.md
+download  local: 0 B        -                 <-  remote: 3.41 KB    2026-11-29 21:41  vacation_photo.jpg
+conflict  local: 1024 B     2026-11-29 09:15  ?   remote: 1024 B     2026-11-29 09:15  report.txt
+upload    local: 2.00 KB    2026-11-30 08:00  ->  remote: 1.50 KB    2026-11-28 19:00  notes.md
 ```
 
 ### Синхронизация
@@ -74,17 +87,19 @@ upload    local: 2.00 Кб    2026-11-30 08:00  ->  remote: 1.50 Кб    2026-11
 yandex-disk-sync sync
 ```
 
-Пример вывода:
+Пример вывода (сначала план, затем результат синхронизации):
 
 ```
-uploaded   notes.md
+download  local: 0 B        -                 <-  remote: 3.41 KB    2026-11-29 21:41  vacation_photo.jpg
+upload    local: 2.00 KB    2026-11-30 08:00  ->  remote: 1.50 KB    2026-11-28 19:00  notes.md
 downloaded vacation_photo.jpg
+uploaded   notes.md
 ```
 
 Если различий нет:
 
 ```
-No differences.
+No differences
 ```
 
 ### Переопределение параметров

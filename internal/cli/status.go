@@ -22,7 +22,7 @@ func (s *Status) Run(cli *CLI) error {
 	}
 
 	if len(diffs) == 0 {
-		fmt.Println("No differences.")
+		fmt.Println("No differences")
 		return nil
 	}
 

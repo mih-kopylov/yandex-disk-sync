@@ -8,9 +8,7 @@ import (
 // Formatter formats a Diff for display.
 type Formatter struct{}
 
-// Format renders a single diff line, e.g.:
-//
-//	upload  local: 2.00 Кб 2026-04-18 13:00  ->  remote: 1.00 Кб 2026-04-17 12:00  a.jpg
+// Format renders a single diff line
 func (Formatter) Format(d Diff) string {
 	arrow := "<-"
 	switch d.Dir {
@@ -37,12 +35,12 @@ func formatBytes(n int64) string {
 	const kb = 1024
 	switch {
 	case n >= gb:
-		return fmt.Sprintf("%.2f Гб", float64(n)/float64(gb))
+		return fmt.Sprintf("%.2f GB", float64(n)/float64(gb))
 	case n >= mb:
-		return fmt.Sprintf("%.2f Мб", float64(n)/float64(mb))
+		return fmt.Sprintf("%.2f MB", float64(n)/float64(mb))
 	case n >= kb:
-		return fmt.Sprintf("%.2f Кб", float64(n)/float64(kb))
+		return fmt.Sprintf("%.2f KB", float64(n)/float64(kb))
 	default:
-		return fmt.Sprintf("%d Б", n)
+		return fmt.Sprintf("%d B", n)
 	}
 }
