@@ -110,10 +110,7 @@ func readFile(path string) (*Config, error) {
 
 // writeTemplate creates a default, editable config file at the given path.
 func writeTemplate(path string) error {
-	tmpl := `# yandex-disk-sync configuration
-# Edit the values below, or run 'login' to obtain an access token.
-
-client_id: ""
+	tmpl := `client_id: ""
 client_secret: ""
 token: ""
 refresh_token: ""

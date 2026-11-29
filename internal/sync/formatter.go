@@ -19,7 +19,7 @@ func (Formatter) Format(d Diff) string {
 	case Conflict:
 		arrow = "?"
 	}
-	return fmt.Sprintf("%-8s  local: %-10s %-16s  %s  remote: %-10s %-16s  %s",
+	return fmt.Sprintf("%-8s  local: %-10s %-16s  %-2s  remote: %-10s %-16s  %s",
 		d.Dir, formatBytes(d.Local.Size), formatTime(d.Local.Mtime), arrow,
 		formatBytes(d.Remote.Size), formatTime(d.Remote.Mtime), d.Path)
 }

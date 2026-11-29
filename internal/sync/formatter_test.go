@@ -93,7 +93,7 @@ func TestFormatConflict(t *testing.T) {
 		Remote: FileMeta{Size: 200, Mtime: time.Date(2026, 4, 18, 13, 0, 0, 0, time.UTC)},
 	}
 
-	want := "conflict  local: 100 Б      2026-04-18 13:00  ?  remote: 200 Б      2026-04-18 13:00  e.bin"
+	want := "conflict  local: 100 Б      2026-04-18 13:00  ?   remote: 200 Б      2026-04-18 13:00  e.bin"
 	if got := (Formatter{}).Format(d); got != want {
 		t.Errorf("Format() = %q, want %q", got, want)
 	}
