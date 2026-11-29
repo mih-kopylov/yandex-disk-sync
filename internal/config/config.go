@@ -112,9 +112,6 @@ func readFile(path string) (*Config, error) {
 func writeTemplate(path string) error {
 	tmpl := `client_id: ""
 client_secret: ""
-token: ""
-refresh_token: ""
-token_expires_at: 0
 local: ""
 remote: ""
 `
