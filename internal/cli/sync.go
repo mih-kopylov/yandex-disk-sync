@@ -44,38 +44,51 @@ func (s *Sync) Run(cli *CLI) error {
 			}
 			fmt.Printf("uploaded   %s\n", d.Path)
 		case sync.Download:
-			localFile := filepath.Join(localRoot, d.Path)
-			if err := client.Download(ctx, joinRemote(cli.Remote, d.Path), localFile); err != nil {
+			err := s.download(cli, localRoot, d, client, ctx)
+			if err != nil {
 				return fmt.Errorf("download %s: %w", d.Path, err)
-			}
-			if err := os.Chtimes(localFile, d.Remote.Mtime, d.Remote.Mtime); err != nil {
-				return fmt.Errorf("set mtime %s: %w", d.Path, err)
 			}
 			fmt.Printf("downloaded %s\n", d.Path)
 		case sync.Conflict:
-			dir, err := resolveConflict(d)
+			err := s.conflict(cli, d, ctx, client, localRoot)
 			if err != nil {
 				return err
-			}
-			switch dir {
-			case sync.Upload:
-				if err := s.upload(ctx, client, localRoot, cli.Remote, d.Path); err != nil {
-					return fmt.Errorf("upload %s: %w", d.Path, err)
-				}
-				fmt.Printf("uploaded   %s\n", d.Path)
-			case sync.Download:
-				localFile := filepath.Join(localRoot, d.Path)
-				if err := client.Download(ctx, joinRemote(cli.Remote, d.Path), localFile); err != nil {
-					return fmt.Errorf("download %s: %w", d.Path, err)
-				}
-				if err := os.Chtimes(localFile, d.Remote.Mtime, d.Remote.Mtime); err != nil {
-					return fmt.Errorf("set mtime %s: %w", d.Path, err)
-				}
-				fmt.Printf("downloaded %s\n", d.Path)
 			}
 		}
 	}
 
+	return nil
+}
+
+func (s *Sync) download(cli *CLI, localRoot string, d sync.Diff, client *disk.Client, ctx context.Context) error {
+	localFile := filepath.Join(localRoot, d.Path)
+	if err := client.Download(ctx, joinRemote(cli.Remote, d.Path), localFile); err != nil {
+		return fmt.Errorf("download %s: %w", d.Path, err)
+	}
+	if err := os.Chtimes(localFile, d.Remote.Mtime, d.Remote.Mtime); err != nil {
+		return fmt.Errorf("set mtime %s: %w", d.Path, err)
+	}
+	return nil
+}
+
+func (s *Sync) conflict(cli *CLI, d sync.Diff, ctx context.Context, client *disk.Client, localRoot string) error {
+	dir, err := resolveConflict(d)
+	if err != nil {
+		return err
+	}
+	switch dir {
+	case sync.Upload:
+		if err := s.upload(ctx, client, localRoot, cli.Remote, d.Path); err != nil {
+			return fmt.Errorf("upload %s: %w", d.Path, err)
+		}
+		fmt.Printf("uploaded   %s\n", d.Path)
+	case sync.Download:
+		err := s.download(cli, localRoot, d, client, ctx)
+		if err != nil {
+			return fmt.Errorf("download %s: %w", d.Path, err)
+		}
+		fmt.Printf("downloaded %s\n", d.Path)
+	}
 	return nil
 }
 
